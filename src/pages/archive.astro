@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  formatMonthDay,
+  formatDateTimeAttr,
+  getPublishedPosts,
+  postUrl,
+  type Post,
+} from '../utils/posts';
+
+const posts = await getPublishedPosts();
+
+const byYear = new Map<number, Post[]>();
+for (const post of posts) {
+  const year = post.data.date.getUTCFullYear();
+  const list = byYear.get(year);
+  if (list) list.push(post);
+  else byYear.set(year, [post]);
+}
+const years = [...byYear.entries()].sort((a, b) => b[0] - a[0]);
+---
+
+<BaseLayout title="归档" description="按年份归档的全部文章。">
+  <div class="shell shell--narrow page">
+    <header class="page-header">
+      <p class="eyebrow">ARCHIVE</p>
+      <h1 class="page-title">归档</h1>
+      <p class="page-desc">共 {posts.length} 篇文章，按年份倒序。</p>
+    </header>
+
+    {
+      years.map(([year, items]) => (
+        <section class="archive-year">
+          <h2 class="archive-year-label">
+            {year}
+            <span class="archive-year-count">{items.length} 篇</span>
+          </h2>
+          <ul class="archive-list">
+            {items.map((post) => (
+              <li class="archive-item">
+                <time datetime={formatDateTimeAttr(post.data.date)}>{formatMonthDay(post.data.date)}</time>
+                <a href={postUrl(post)}>{post.data.title}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>

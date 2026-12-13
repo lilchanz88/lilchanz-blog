@@ -1,0 +1,32 @@
+---
+import Cicada from './Cicada.astro';
+import { SITE } from '../consts';
+import { withBase } from '../utils/url';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <div class="footer-brand">
+      <a class="footer-mark" href={withBase('/')}>
+        <Cicada variant="mark" />
+        <span>{SITE.name}</span>
+      </a>
+      <p class="footer-desc">{SITE.description}</p>
+    </div>
+
+    <nav class="footer-nav" aria-label="页脚导航">
+      <a href={withBase('/archive/')}>归档</a>
+      <a href={withBase('/tags/')}>标签</a>
+      <a href={withBase('/about/')}>关于</a>
+      <a href={withBase('/rss.xml')}>RSS</a>
+      <a href={SITE.github} rel="me noopener" target="_blank">GitHub</a>
+    </nav>
+
+    <p class="footer-copy">
+      <span>© {year} {SITE.author}</span>
+      <span>蝉鸣低而持续</span>
+    </p>
+  </div>
+</footer>

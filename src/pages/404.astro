@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Cicada from '../components/Cicada.astro';
+import { withBase } from '../utils/url';
+---
+
+<BaseLayout title="页面不存在" description="这个页面不存在或已经移动。">
+  <div class="shell notfound">
+    <Cicada variant="fly" class="notfound-cicada" />
+    <p class="notfound-code">404</p>
+    <h1 class="notfound-title">这只蝉飞走了。</h1>
+    <p class="notfound-desc">你要找的页面不在枝头。</p>
+    <p class="notfound-links">
+      <a class="button button--primary" href={withBase('/')}>回到首页</a>
+      <a class="button" href={withBase('/archive/')}>看看归档</a>
+    </p>
+  </div>
+</BaseLayout>

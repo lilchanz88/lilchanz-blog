@@ -1,0 +1,124 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Cicada from '../components/Cicada.astro';
+import PostRow from '../components/PostRow.astro';
+import { SITE } from '../consts';
+import { formatDate, formatDateTimeAttr, getPublishedPosts, postUrl, readingTime, tagUrl } from '../utils/posts';
+import { withBase } from '../utils/url';
+
+const posts = await getPublishedPosts();
+const [lead, ...rest] = posts;
+const leadMinutes = lead ? readingTime(lead.body) : 0;
+
+// 头条没有封面时不硬塞图，改用「本文要点」把右侧的空位交给内容
+const leadOutline = lead
+  ? (await render(lead)).headings.filter((heading) => heading.depth === 2).slice(0, 5)
+  : [];
+---
+
+<BaseLayout>
+  <section class="shell hero">
+    <div class="hero-text">
+      <p class="eyebrow">CICADA / DATA NOTES</p>
+      <h1 class="hero-title">{SITE.name}</h1>
+      <p class="hero-lede">{SITE.description}</p>
+      {
+        posts.length > 0 && (
+          <dl class="hero-meta">
+            <div>
+              <dt>文章</dt>
+              <dd>{posts.length} 篇</dd>
+            </div>
+            <div>
+              <dt>最近更新</dt>
+              <dd>{formatDate(posts[0].data.date)}</dd>
+            </div>
+          </dl>
+        )
+      }
+    </div>
+    <figure class="hero-figure">
+      <Cicada variant="hero" />
+      <figcaption class="hero-caption">FIELD NOTES · VOL.01 · EST.2026</figcaption>
+    </figure>
+  </section>
+
+  {
+    lead && (
+      <section class="shell section">
+        <header class="section-head">
+          <h2 class="section-title">最新文章</h2>
+          <span class="section-note">LATEST · NO.01</span>
+        </header>
+        <article
+          class:list={[
+            'lead',
+            { 'lead--cover': Boolean(lead.data.coverImg), 'lead--outline': !lead.data.coverImg && leadOutline.length > 0 },
+          ]}
+        >
+          <div class="lead-body">
+            <p class="meta-line">
+              <time datetime={formatDateTimeAttr(lead.data.date)}>{formatDate(lead.data.date)}</time>
+              {lead.data.categories.length > 0 && (
+                <>
+                  <span class="sep">·</span>
+                  <span class="cat">{lead.data.categories.join(' / ')}</span>
+                </>
+              )}
+              <span class="sep">·</span>
+              <span>约 {leadMinutes} 分钟</span>
+            </p>
+            <h3 class="lead-title">
+              <a href={postUrl(lead)}>{lead.data.title}</a>
+            </h3>
+            {lead.data.description && <p class="lead-desc">{lead.data.description}</p>}
+            {lead.data.tags.length > 0 && (
+              <ul class="tag-list">
+                {lead.data.tags.map((tag) => (
+                  <li>
+                    <a href={tagUrl(tag)}>#{tag}</a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+          {lead.data.coverImg && (
+            <a class="lead-cover" href={postUrl(lead)} tabindex="-1" aria-hidden="true">
+              <img src={withBase(lead.data.coverImg)} alt="" loading="eager" decoding="async" />
+            </a>
+          )}
+          {!lead.data.coverImg && leadOutline.length > 0 && (
+            <aside class="lead-outline" aria-label="本文要点">
+              <p class="lead-outline-title">本文要点</p>
+              <ol class="lead-outline-list">
+                {leadOutline.map((heading, index) => (
+                  <li>
+                    <span class="lead-outline-num">{String(index + 1).padStart(2, '0')}</span>
+                    <span>{heading.text}</span>
+                  </li>
+                ))}
+              </ol>
+            </aside>
+          )}
+        </article>
+      </section>
+    )
+  }
+
+  {
+    rest.length > 0 && (
+      <section class="shell section">
+        <header class="section-head">
+          <h2 class="section-title">更多文章</h2>
+          <a class="section-more" href={withBase('/archive/')}>全部归档 →</a>
+        </header>
+        <ul class="post-list">
+          {rest.map((post) => (
+            <PostRow post={post} />
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</BaseLayout>

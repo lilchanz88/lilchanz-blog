@@ -1,0 +1,67 @@
+---
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  headings: Heading[];
+}
+
+const { headings } = Astro.props;
+const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+{
+  items.length > 0 && (
+    <aside class="toc" aria-label="文章目录">
+      <p class="toc-title">目录</p>
+      <nav>
+        <ul>
+          {items.map((item) => (
+            <li class={`depth-${item.depth}`}>
+              <a href={`#${item.slug}`} data-toc-link>{item.text}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </aside>
+  )
+}
+
+<script is:inline>
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('[data-toc-link]'));
+    if (!links.length || !('IntersectionObserver' in window)) return;
+
+    var map = new Map();
+    links.forEach(function (link) {
+      var id = decodeURIComponent(link.getAttribute('href').slice(1));
+      var target = document.getElementById(id);
+      if (target) map.set(target, link);
+    });
+
+    var setActive = function (link) {
+      links.forEach(function (item) {
+        item.classList.toggle('is-active', item === link);
+      });
+    };
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            var link = map.get(entry.target);
+            if (link) setActive(link);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -70% 0px', threshold: 0 },
+    );
+
+    map.forEach(function (_link, target) {
+      observer.observe(target);
+    });
+  })();
+</script>

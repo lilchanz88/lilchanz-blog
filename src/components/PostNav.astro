@@ -1,0 +1,34 @@
+---
+import type { Post } from '../utils/posts';
+import { postUrl } from '../utils/posts';
+
+interface Props {
+  older?: Post;
+  newer?: Post;
+}
+
+const { older, newer } = Astro.props;
+---
+
+<nav class="post-nav" aria-label="文章导航">
+  {
+    older ? (
+      <a class="post-nav-item is-prev" href={postUrl(older)}>
+        <span class="post-nav-label">← 上一篇</span>
+        <span class="post-nav-title">{older.data.title}</span>
+      </a>
+    ) : (
+      <span class="post-nav-empty" aria-hidden="true"></span>
+    )
+  }
+  {
+    newer ? (
+      <a class="post-nav-item is-next" href={postUrl(newer)}>
+        <span class="post-nav-label">下一篇 →</span>
+        <span class="post-nav-title">{newer.data.title}</span>
+      </a>
+    ) : (
+      <span class="post-nav-empty" aria-hidden="true"></span>
+    )
+  }
+</nav>

@@ -1,0 +1,50 @@
+---
+/**
+ * 深浅色切换：head 里已有一段内联脚本先落 class（无闪烁），
+ * 这里只负责点击切换 + 持久化，以及未手动选择时跟随系统变化。
+ */
+---
+
+<button class="theme-toggle" type="button" id="theme-toggle" aria-label="切换深浅色主题" title="切换深浅色主题">
+  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+  </svg>
+  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="4"></circle>
+    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+  </svg>
+</button>
+
+<script is:inline>
+  (function () {
+    var button = document.getElementById('theme-toggle');
+    if (!button) return;
+    var root = document.documentElement;
+    var media = window.matchMedia('(prefers-color-scheme: dark)');
+
+    function apply(theme) {
+      root.classList.toggle('dark', theme === 'dark');
+      root.dataset.theme = theme;
+    }
+
+    button.addEventListener('click', function () {
+      var next = root.classList.contains('dark') ? 'light' : 'dark';
+      apply(next);
+      try {
+        localStorage.setItem('theme', next);
+      } catch (error) {
+        /* 隐私模式下忽略 */
+      }
+    });
+
+    media.addEventListener('change', function (event) {
+      var stored = null;
+      try {
+        stored = localStorage.getItem('theme');
+      } catch (error) {
+        /* ignore */
+      }
+      if (stored !== 'light' && stored !== 'dark') apply(event.matches ? 'dark' : 'light');
+    });
+  })();
+</script>

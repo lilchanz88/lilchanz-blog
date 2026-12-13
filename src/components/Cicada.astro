@@ -1,0 +1,126 @@
+---
+/**
+ * 蝉 —— 品牌图形资产（玉蝉式几何剪影）
+ *
+ * 造型语言：宽头 + 两片收尖的叶形蝉翼，中间留一道负形身体。
+ * 全部用 currentColor / CSS 变量取色，线条与色块不写死色值，
+ * 因此明暗两套主题切换时自动跟随。
+ *
+ * variant:
+ *   mark  顶栏 / 页脚的小印记：实心剪影，16px 仍可辨认
+ *   hero  首页主视觉：停驻在枝头的蝉 + 枝叶 + 不规则色块
+ *   fly   404 页：展翅飞行姿态，身后一条克制的轨迹
+ */
+interface Props {
+  variant?: 'mark' | 'hero' | 'fly';
+  class?: string;
+}
+
+const { variant = 'mark', class: className } = Astro.props;
+---
+
+{
+  variant === 'mark' && (
+    <svg
+      class:list={['cicada', 'cicada--mark', className]}
+      viewBox="6 3 20 28"
+      fill="currentColor"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M8.4 9C7.4 8.3 7.6 6.5 9 6.1c1.6-.9 4-1.4 7-1.4s5.4.5 7 1.4c1.4.4 1.6 2.2.4 2.9-3.4 1.2-10.6 1.2-15 0Z" />
+      <path class="cicada-wing cicada-wing--l" d="M9 10.4c1.6-.5 4-.5 5.6 0 .5 6.2 1 12.8 1.6 19.2-5.4-4.4-7.8-11.4-7.2-19.2Z" />
+      <path class="cicada-wing cicada-wing--r" d="M23 10.4c-1.6-.5-4-.5-5.6 0-.5 6.2-1 12.8-1.6 19.2 5.4-4.4 7.8-11.4 7.2-19.2Z" />
+    </svg>
+  )
+}
+
+{
+  variant === 'hero' && (
+    <svg
+      class:list={['cicada', 'cicada--hero', className]}
+      viewBox="0 0 400 460"
+      fill="none"
+      role="img"
+      aria-label="停驻在枝头的蝉"
+    >
+      {/* 不规则色块：负空间底衬 */}
+      <path
+        class="cicada-blob"
+        d="M214 34c84-18 172 34 176 116 4 82-48 150-100 200-52 50-140 66-188 14-48-52-36-152-4-222 26-56 62-90 116-108Z"
+      />
+      {/* 枝干 */}
+      <path class="cicada-branch" d="M98.6 468.1C150 330 230 200 302.2 39.5l2.2 1C236 202 158 332 106.8 471.9Z" />
+      <path class="cicada-twig" d="M262 152c8-14 16-24 26-32" />
+      {/* 叶 */}
+      <g class="cicada-leaves">
+        <g transform="translate(301 46) rotate(-22) scale(.92)">
+          <path class="cicada-leaf" d="M0 0C26-24 66-22 96 0 66 22 26 24 0 0Z" />
+          <path class="cicada-leaf-vein" d="M8 0h80" />
+        </g>
+        <g transform="translate(300 50) rotate(48) scale(.62)">
+          <path class="cicada-leaf" d="M0 0C26-24 66-22 96 0 66 22 26 24 0 0Z" />
+          <path class="cicada-leaf-vein" d="M8 0h80" />
+        </g>
+        <g transform="translate(152 372) rotate(166)">
+          <path class="cicada-leaf" d="M0 0C26-24 66-22 96 0 66 22 26 24 0 0Z" />
+          <path class="cicada-leaf-vein" d="M8 0h80" />
+        </g>
+        <g transform="translate(178 316) rotate(18) scale(.66)">
+          <path class="cicada-leaf cicada-leaf--line" d="M0 0C26-24 66-22 96 0 66 22 26 24 0 0Z" />
+          <path class="cicada-leaf-vein" d="M8 0h80" />
+        </g>
+      </g>
+      {/* 一枚陶土色的芽 */}
+      <circle class="cicada-bud" cx="291" cy="117" r="6.5" />
+      {/* 蝉 */}
+      <g class="cicada-body" transform="translate(212 123.5) rotate(25) scale(.95)">
+        <path class="cicada-wing cicada-wing--l" d="M12 52c6-4 28-4 34 0 2 48 4 98 6 148-24-30-42-86-40-148Z" />
+        <path class="cicada-wing cicada-wing--r" d="M88 52c-6-4-28-4-34 0-2 48-4 98-6 148 24-30 42-86 40-148Z" />
+        <path class="cicada-slit" d="M46 50c2 0 6 0 8 0 1 50 0 100-4 150-4-50-5-100-4-150Z" />
+        <g class="cicada-veins">
+          <path d="M30 64C24 102 30 142 46 180M22 98c-4 16-4 34 0 50" />
+          <path d="M70 64c6 38 0 78-16 116M78 98c4 16 4 34 0 50" />
+        </g>
+        <path class="cicada-head" d="M14 46c-4-5-2-13 5-15 9-4 20-5 31-5s22 1 31 5c7 2 9 10 5 15-12 7-60 7-72 0Z" />
+        <path class="cicada-neck" d="M18 50c12 6 52 6 64 0" />
+      </g>
+    </svg>
+  )
+}
+
+{
+  variant === 'fly' && (
+    <svg
+      class:list={['cicada', 'cicada--fly', className]}
+      viewBox="0 0 240 240"
+      fill="none"
+      role="img"
+      aria-label="飞走的蝉"
+    >
+      <path class="cicada-trail" d="M30 212c14-20 36-32 62-36" />
+      <g transform="translate(70 14) rotate(20 50 110)">
+        <path class="cicada-flybody" d="M50 50c9 0 15 8 15 18 0 36-6 76-15 110-9-34-15-74-15-110 0-10 6-18 15-18Z" />
+        <g class="cicada-flywing cicada-flywing--hind">
+          <g transform="translate(45 78) rotate(138)">
+            <path d="M0 0C22-18 60-16 82 0 60 16 22 18 0 0Z" />
+          </g>
+          <g transform="translate(55 78) rotate(42)">
+            <path d="M0 0C22-18 60-16 82 0 60 16 22 18 0 0Z" />
+          </g>
+        </g>
+        <g class="cicada-flywing">
+          <g class="cicada-wing cicada-wing--l" transform="translate(44 64) rotate(162)">
+            <path d="M0 0C28-25 76-23 106 0 76 23 28 25 0 0Z" />
+            <path class="cicada-flyvein" d="M10 0h82" />
+          </g>
+          <g class="cicada-wing cicada-wing--r" transform="translate(56 64) rotate(18)">
+            <path d="M0 0C28-25 76-23 106 0 76 23 28 25 0 0Z" />
+            <path class="cicada-flyvein" d="M10 0h82" />
+          </g>
+        </g>
+        <path class="cicada-head" d="M30 48c-4-4-2-11 4-13 6-2 11-3 16-3s10 1 16 3c6 2 8 9 4 13-10 5-30 5-40 0Z" />
+      </g>
+    </svg>
+  )
+}

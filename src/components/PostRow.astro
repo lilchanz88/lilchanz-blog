@@ -1,0 +1,35 @@
+---
+import type { Post } from '../utils/posts';
+import { formatDate, formatDateTimeAttr, postUrl, postSummary, readingTime } from '../utils/posts';
+import { withBase } from '../utils/url';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { title, date, categories, tags, coverImg } = post.data;
+const summary = postSummary(post);
+const minutes = readingTime(post.body);
+const href = postUrl(post);
+---
+
+<li class="post-row">
+  <time class="post-row-date" datetime={formatDateTimeAttr(date)}>{formatDate(date)}</time>
+  <div class="post-row-body">
+    <h3 class="post-row-title"><a href={href}>{title}</a></h3>
+    {summary && <p class="post-row-desc">{summary}</p>}
+    <p class="post-row-meta">
+      {categories.length > 0 && <span class="cat">{categories.join(' / ')}</span>}
+      {tags.slice(0, 3).map((tag) => <span>#{tag}</span>)}
+      <span>约 {minutes} 分钟</span>
+    </p>
+  </div>
+  {
+    coverImg && (
+      <a class="post-row-thumb" href={href} tabindex="-1" aria-hidden="true">
+        <img src={withBase(coverImg)} alt="" loading="lazy" decoding="async" />
+      </a>
+    )
+  }
+</li>

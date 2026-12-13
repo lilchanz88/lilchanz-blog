@@ -1,0 +1,95 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Toc from '../../components/Toc.astro';
+import PostNav from '../../components/PostNav.astro';
+import {
+  formatDate,
+  formatDateTimeAttr,
+  getPublishedPosts,
+  postSlug,
+  readingTime,
+  tagUrl,
+  type Post,
+} from '../../utils/posts';
+import { withBase } from '../../utils/url';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post, index) => ({
+    params: { slug: postSlug(post) },
+    props: {
+      post,
+      // 列表是按日期倒序的：下标 +1 是更早的上一篇，-1 是更新的下一篇
+      older: posts[index + 1],
+      newer: posts[index - 1],
+    },
+  }));
+}
+
+interface Props {
+  post: Post;
+  older?: Post;
+  newer?: Post;
+}
+
+const { post, older, newer } = Astro.props;
+const { Content, headings } = await render(post);
+const { title, date, description, categories, tags, coverImg } = post.data;
+const minutes = readingTime(post.body);
+---
+
+<BaseLayout
+  title={title}
+  description={description || undefined}
+  ogType="article"
+  image={coverImg}
+  publishedTime={date}
+>
+  <div class="shell post-layout">
+    <article class="post">
+      <header class="post-header">
+        <a class="post-back" href={withBase('/')}>← 全部文章</a>
+        <h1 class="post-title">{title}</h1>
+        <p class="meta-line">
+          <time datetime={formatDateTimeAttr(date)}>{formatDate(date)}</time>
+          {categories.length > 0 && (
+            <>
+              <span class="sep">·</span>
+              <span class="cat">{categories.join(' / ')}</span>
+            </>
+          )}
+          <span class="sep">·</span>
+          <span>约 {minutes} 分钟阅读</span>
+        </p>
+        {
+          tags.length > 0 && (
+            <ul class="tag-list">
+              {tags.map((tag) => (
+                <li>
+                  <a href={tagUrl(tag)}>#{tag}</a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </header>
+
+      {
+        coverImg && (
+          <figure class="post-cover">
+            <img src={withBase(coverImg)} alt={title} loading="eager" decoding="async" />
+          </figure>
+        )
+      }
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      <PostNav older={older} newer={newer} />
+    </article>
+
+    <Toc headings={headings} />
+  </div>
+</BaseLayout>
