@@ -5,7 +5,8 @@ export type Post = CollectionEntry<'posts'>;
 
 /** 已发布文章（过滤 draft），按日期倒序 */
 export async function getPublishedPosts(): Promise<Post[]> {
-  const posts = await getCollection('posts', ({ data }) => data.draft !== true);
+  // 开发时热更新可能将 glob 排除的关于页重新加入集合。
+  const posts = await getCollection('posts', ({ id, data }) => id !== '_about' && !data.draft);
   return posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
 

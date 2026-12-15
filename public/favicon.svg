@@ -1,26 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <title>chan蝉</title>
-  <!--
-    Favicon：不是主 Logo 的缩放版，而是按 16px 重新画的简化剪影 ——
-    去掉眼部起伏与翅脉，只保留「宽头 + 两片收尖的翅 + 中缝」这三个识别点，
-    并整体放大、居中，保证在标签栏里仍然是一枚清楚的蝉。
-  -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="currentColor">
+  <title>lilchanz蝉 · 山月</title>
   <style>
-    :root {
-      color: #286b55;
-      --paper: #f7f6f1;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        color: #7bb99b;
-        --paper: #171a18;
-      }
-    }
+    :root { color: #365741 }
+    @media (prefers-color-scheme: dark) { :root { color: #d7dfc9 } }
   </style>
-  <rect x="1" y="1" width="30" height="30" rx="8.5" fill="currentColor" />
-  <g fill="var(--paper)" transform="translate(16 16.6) scale(1.18) translate(-16 -17.15)">
-    <path d="M8.6 9.2c-1-.7-.8-2.4.5-2.8 1.7-.9 4.1-1.4 6.9-1.4s5.2.5 6.9 1.4c1.3.4 1.5 2.1.5 2.8-3.3 1.2-10.5 1.2-14.8 0Z" />
-    <path d="M9.2 10.6c1.6-.5 3.9-.5 5.4 0 .5 6.1 1 12.6 1.5 19-5.3-4.3-7.6-11.3-6.9-19Z" />
-    <path d="M22.8 10.6c-1.6-.5-3.9-.5-5.4 0-.5 6.1-1 12.6-1.5 19 5.3-4.3 7.6-11.3 6.9-19Z" />
-  </g>
+  <path d="M51 32Q100 -15 149 32Q100 22 51 32Z"/>
+  <circle cx="54" cy="24" r="13"/>
+  <circle cx="146" cy="24" r="13"/>
+  <path fill-rule="evenodd" d="M49 46Q100 28 151 46L136 79L111 79L86 63L64 77ZM103 57a10 10 0 1 0 20 0a10 10 0 1 0-20 0Z"/>
+  <path d="M64 90L86 77L107 91H136Q132 141 100 162Q68 141 64 90Z"/>
+  <path id="wing" fill-rule="evenodd" d="M51 64C6 93 23 200 82 194Q94 194 94 172Q50 144 51 64ZM42 99Q31 148 72 179Q49 147 42 99Z"/>
+  <use href="#wing" transform="translate(200 0) scale(-1 1)"/>
 </svg>

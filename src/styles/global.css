@@ -1,28 +1,25 @@
 /* =========================================================
-   chan蝉 — 设计系统
+   lilchanz蝉 — 设计系统
    东方自然主义（纸、叶、蝉翼、留白）
    × 现代编辑部（网格、字体层级、细线）
-   × 极简生物插画（品牌记忆点）
+   × 柳间工笔插画（品牌记忆点）
    ========================================================= */
 
 /* ---------- 1. Tokens ---------- */
 
 :root {
   /* 颜色：暖纸为底，墨色阅读，绿做识别，暖棕与陶土只在细节出现 */
-  --paper: #f7f6f1;
+  --paper: #faf8f2;
   --paper-raised: #fcfbf8;
   --paper-sunken: #f0eee7;
-  --ink: #24251f;
-  --ink-2: #77776d;
-  --ink-3: #a5a498;
-  --brand: #286b55;
-  --brand-strong: #1e5544;
+  --ink: #212d27;
+  --ink-2: #585e55;
+  --ink-3: #72756b;
+  --brand: #41644f;
+  --brand-strong: #334f3f;
   --brand-soft: rgba(40, 107, 85, 0.09);
-  --sage: #e5ebe3;
-  --brown: #a77c55;
-  --clay: #bd7862;
   --rule: #e5e2d9;
-  --rule-strong: #d5d1c5;
+  --rule-strong: #b6b6a7;
   --selection: rgba(40, 107, 85, 0.16);
 
   --shadow-sm: 0 1px 2px rgba(36, 37, 31, 0.05);
@@ -44,7 +41,7 @@
   --text-xl: 1.5rem;
   --text-2xl: clamp(1.5rem, 2.4vw, 1.875rem);
   --text-3xl: clamp(1.875rem, 3.4vw, 2.5rem);
-  --text-display: clamp(3.25rem, 7vw, 5rem);
+  --text-display: clamp(2.75rem, 6.25vw, 4.75rem);
 
   /* 行高 */
   --leading-tight: 1.25;
@@ -80,20 +77,17 @@
 
 /* 暗色不是简单反转：背景压暗、层级重新分配，绿色提亮以保证识别 */
 html.dark {
-  --paper: #171a18;
+  --paper: #141f1c;
   --paper-raised: #1d211e;
   --paper-sunken: #1b1f1c;
   --ink: #e8e6dd;
-  --ink-2: #a4a69b;
-  --ink-3: #6f7268;
-  --brand: #7bb99b;
+  --ink-2: #b5bcb0;
+  --ink-3: #929d92;
+  --brand: #b2c8a8;
   --brand-strong: #a0d3ba;
   --brand-soft: rgba(123, 185, 155, 0.13);
-  --sage: #222925;
-  --brown: #9c8166;
-  --clay: #cb8a75;
-  --rule: #343b35;
-  --rule-strong: #454d46;
+  --rule: #303e37;
+  --rule-strong: #607066;
   --selection: rgba(123, 185, 155, 0.26);
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
@@ -152,7 +146,7 @@ p {
 /* 中文标题按词组断行：只在空格/标点处断，实在放不下才在词中间断，
    避免「面试」这类词被拆到两行 */
 .hero-title,
-.lead-title,
+.entry h3,
 .post-title,
 .page-title,
 .post-row-title,
@@ -248,7 +242,6 @@ img {
 /* ---------- 3. 顶栏 ---------- */
 
 .site-header {
-  border-bottom: 1px solid var(--rule);
   background-color: var(--paper);
 }
 
@@ -257,8 +250,17 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  min-height: 4.5rem;
+  min-height: 5rem;
+  position: relative;
   padding-block: var(--space-2);
+}
+
+.header-inner::after {
+  content: '';
+  position: absolute;
+  inset: auto var(--gutter) 0;
+  height: 1px;
+  background: var(--rule);
 }
 
 .brand {
@@ -266,10 +268,9 @@ img {
   align-items: center;
   gap: 0.5rem;
   font-family: var(--font-serif);
-  font-size: 1.3125rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  font-size: 1.375rem;
   color: var(--ink);
+  white-space: nowrap;
   transition: color 0.2s var(--ease);
 }
 
@@ -278,14 +279,15 @@ img {
 }
 
 .brand .cicada--mark {
-  width: 1.0625rem;
-  height: 1.5rem;
+  width: 2rem;
+  height: 2rem;
 }
 
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 0.125rem;
+  gap: clamp(0.25rem, 1vw, 1rem);
+  white-space: nowrap;
 }
 
 .site-nav a {
@@ -309,11 +311,11 @@ img {
 .site-nav a[aria-current='page']::after {
   content: '';
   position: absolute;
-  left: 0.75rem;
-  right: 0.75rem;
+  left: 50%;
+  width: 1.8em;
+  transform: translateX(-50%);
   bottom: 0.1rem;
-  height: 2px;
-  border-radius: 2px;
+  height: 1px;
   background-color: var(--brand);
 }
 
@@ -325,7 +327,7 @@ img {
   height: 2.25rem;
   margin-left: var(--space-2);
   padding: 0;
-  border: 1px solid var(--rule);
+  border: 0;
   border-radius: 50%;
   background-color: transparent;
   color: var(--ink-2);
@@ -335,7 +337,6 @@ img {
 
 .theme-toggle:hover {
   color: var(--brand);
-  border-color: var(--brand);
   background-color: var(--brand-soft);
 }
 
@@ -374,28 +375,57 @@ html.dark .theme-toggle .icon-moon {
 
 .footer-brand {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
+  align-items: center;
+  gap: var(--space-4);
 }
 
 .footer-mark {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-serif);
-  font-size: var(--text-lg);
-  font-weight: 600;
+  font: 600 var(--text-lg)/1.5 var(--font-serif);
   color: var(--ink);
 }
 
-.footer-mark .cicada--mark {
-  width: 0.875rem;
-  height: 1.25rem;
+.footer-desc {
+  margin-top: var(--space-1);
+  font-family: var(--font-serif);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  text-wrap: balance;
 }
 
-.footer-desc {
-  max-width: 26em;
-  line-height: 1.7;
+.chan-next {
+  position: relative;
+  flex: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.chan-next .cicada {
+  width: clamp(3.75rem, 7vw, 4.75rem);
+  height: auto;
+}
+
+.chan-turn {
+  position: absolute;
+  right: -6px;
+  bottom: -4px;
+  color: var(--ink-3);
+  transition: transform 0.4s var(--ease);
+}
+
+.chan-next:disabled {
+  cursor: default;
+}
+
+.chan-next:disabled .chan-turn {
+  display: none;
+}
+
+.chan-next:is(:hover, :focus-visible) .chan-turn {
+  color: var(--brand);
+  transform: rotate(45deg);
 }
 
 .footer-nav {
@@ -414,10 +444,6 @@ html.dark .theme-toggle .icon-moon {
 
 .footer-copy {
   grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--space-2) var(--space-5);
   padding-top: var(--space-4);
   border-top: 1px solid var(--rule);
   color: var(--ink-3);
@@ -425,250 +451,176 @@ html.dark .theme-toggle .icon-moon {
   letter-spacing: 0.02em;
 }
 
-/* ---------- 5. 首页 Hero ---------- */
+/* ---------- 5. 扉页 ---------- */
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-columns: 1fr 52%;
   align-items: center;
-  gap: clamp(2rem, 5vw, 4.5rem);
-  padding-block: clamp(2.5rem, 6vw, 4.25rem) clamp(2rem, 5vw, 3.25rem);
+}
+
+.hero-text {
+  padding-block: var(--space-7);
+}
+
+.journal-name {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font: italic 1.25rem/1.4 Baskerville, Georgia, serif;
+  letter-spacing: 0.035em;
+  color: var(--brand);
+}
+
+.journal-name::before {
+  content: '';
+  width: 2.75rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.65;
 }
 
 .hero-title {
-  margin-top: var(--space-4);
-  font-family: var(--font-serif);
-  font-size: var(--text-display);
-  font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -0.01em;
+  display: flex;
+  align-items: flex-start;
+  margin: 0.32em 0 0.34em -0.04em;
+  font: 500 var(--text-display)/1.25 var(--font-serif);
+  letter-spacing: 0.08em;
+}
+
+.seal {
+  width: 0.38em;
+  margin: 0.18em 0 0 0.06em;
+  color: #b5412e;
+  transform: rotate(3deg);
+}
+
+.dark .seal {
+  color: #b54a34;
 }
 
 .hero-lede {
-  margin-top: var(--space-5);
-  max-width: 25em;
-  font-size: var(--text-lg);
-  line-height: 1.75;
+  font: 400 clamp(1rem, 1.52vw, 1.1875rem)/1.9 var(--font-serif);
   color: var(--ink-2);
-}
-
-.hero-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4) var(--space-7);
-  margin: var(--space-6) 0 0;
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--rule);
-}
-
-.hero-meta dt {
-  font-size: var(--text-2xs);
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-
-.hero-meta dd {
-  margin: 0.25rem 0 0;
-  font-size: var(--text-base);
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-}
-
-.hero-figure {
-  margin: 0;
-  width: 100%;
-  max-width: 24rem;
-  justify-self: center;
-}
-
-.hero-figure .cicada--hero {
-  width: 100%;
-  height: auto;
-}
-
-.hero-caption {
-  margin-top: var(--space-2);
-  text-align: center;
-  font-size: var(--text-2xs);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-
-/* ---------- 6. 区块标题 ---------- */
-
-.section {
-  padding-top: var(--space-7);
-}
-
-.section-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-4);
-  padding-bottom: var(--space-3);
-  border-bottom: 1px solid var(--ink);
-}
-
-.section-title {
-  font-family: var(--font-serif);
-  font-size: var(--text-xl);
-  font-weight: 600;
-}
-
-.section-note {
-  font-size: var(--text-2xs);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-  white-space: nowrap;
-}
-
-.section-more {
-  font-size: var(--text-sm);
-  color: var(--ink-2);
-  transition: color 0.2s var(--ease);
-}
-
-.section-more:hover {
-  color: var(--brand);
-}
-
-/* ---------- 7. 头条文章 ---------- */
-
-.lead {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-5);
-  padding-block: var(--space-6);
-  border-bottom: 1px solid var(--rule);
-}
-
-.lead--cover {
-  align-items: center;
-}
-
-@media (min-width: 900px) {
-  .lead--cover {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-    gap: var(--space-7);
-  }
-
-  .lead--outline {
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
-    align-items: start;
-    gap: var(--space-7);
-  }
-}
-
-/* 没有封面的头条：右侧放「本文要点」，把留白交给内容 */
-.lead-outline {
-  padding-left: var(--space-5);
-  border-left: 1px solid var(--rule);
-}
-
-.lead-outline-title {
-  font-size: var(--text-2xs);
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-
-.lead-outline-list {
-  list-style: none;
-  margin: var(--space-3) 0 0;
-  padding: 0;
-}
-
-.lead-outline-list li {
-  display: grid;
-  grid-template-columns: 1.75rem minmax(0, 1fr);
-  gap: var(--space-2);
-  padding-block: 0.55rem;
-  border-top: 1px solid var(--rule);
-  font-size: var(--text-sm);
-  line-height: 1.6;
-  color: var(--ink-2);
-}
-
-.lead-outline-list li:last-child {
-  border-bottom: 1px solid var(--rule);
-}
-
-.lead-outline-num {
-  font-size: var(--text-xs);
-  color: var(--ink-3);
-  font-variant-numeric: tabular-nums;
-}
-
-.lead-kicker {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: var(--text-xs);
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--brand);
-}
-
-.lead-title {
-  margin-top: var(--space-3);
-  font-family: var(--font-serif);
-  font-size: var(--text-3xl);
-  font-weight: 600;
-  line-height: 1.3;
+  letter-spacing: 0.055em;
   text-wrap: balance;
 }
 
-.lead-title a {
-  transition: color 0.2s var(--ease);
+.hero-art {
+  position: relative;
+  isolation: isolate;
 }
 
-.lead-title a:hover {
-  color: var(--brand);
+.hero-art::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 17%;
+  top: 12%;
+  width: 49%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #efe6ce, #f5f1e5 92%);
 }
 
-.lead-desc {
-  margin-top: var(--space-4);
-  max-width: 40em;
-  font-size: var(--text-body);
+.dark .hero-art::before {
+  background: linear-gradient(160deg, #40483d, #212e2a 94%);
+}
+
+.cicada--hero {
+  width: 100%;
+  mask-image: linear-gradient(to bottom, transparent, #000 10% 87%, transparent);
+}
+
+/* ---------- 6. 手记目录 ---------- */
+
+.journal {
+  padding-top: clamp(1.5rem, 3vw, 2.75rem);
+}
+
+.journal-head,
+.journal-head a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.journal-head {
+  border-bottom: 1px solid var(--rule-strong);
+  padding-bottom: 0.875rem;
+}
+
+.journal-head h2 {
+  font: 600 var(--text-xl)/1.4 var(--font-serif);
+  letter-spacing: 0.08em;
+}
+
+.journal-head a {
+  gap: 0.5rem;
+  font-size: var(--text-sm);
   color: var(--ink-2);
 }
 
-.lead .tag-list {
-  margin-top: var(--space-4);
+.journal-head a:hover {
+  color: var(--brand);
 }
 
-.lead-cover {
-  display: block;
-  overflow: hidden;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  background-color: var(--paper-sunken);
+.entry {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr) minmax(4rem, auto) 4rem 1.625rem;
+  gap: clamp(1rem, 3vw, 2.75rem);
+  align-items: center;
+  padding-block: 1.625rem;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-2);
+  font-size: var(--text-sm);
 }
 
-.lead-cover img {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  transition: transform 0.6s var(--ease);
+.entry time {
+  font: 1.0625rem/1.4 Baskerville, Georgia, serif;
+  letter-spacing: 0.045em;
+  font-variant-numeric: tabular-nums;
 }
 
-.lead-cover:hover img {
-  transform: scale(1.02);
+.entry h3 {
+  text-wrap: balance;
+  font: 600 clamp(1.125rem, 1.85vw, 1.375rem)/1.5 var(--font-serif);
+  color: var(--ink);
+  transition: color 0.2s var(--ease);
 }
 
-/* ---------- 8. 文章列表（编辑部列表式） ---------- */
+.entry-category {
+  color: var(--brand);
+  text-align: right;
+}
+
+.entry-duration {
+  text-align: right;
+}
+
+.entry svg {
+  color: var(--ink-3);
+  transition: transform 0.3s var(--ease), color 0.2s var(--ease);
+}
+
+.entry:is(:hover, :focus-visible) h3,
+.entry:is(:hover, :focus-visible) svg {
+  color: var(--brand);
+}
+
+.entry:is(:hover, :focus-visible) svg {
+  transform: translateX(4px);
+}
+
+/* ---------- 7. 文章列表 ---------- */
 
 .post-list {
   list-style: none;
   margin: 0;
   padding: 0;
 }
+
+/* ---------- 8. 标签页的文章摘要 ---------- */
 
 .post-row {
   display: grid;
@@ -798,10 +750,11 @@ html.dark .theme-toggle .icon-moon {
 .page-header {
   margin-bottom: var(--space-6);
   padding-bottom: var(--space-5);
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule-strong);
 }
 
 .page-title {
+  margin-top: var(--space-3);
   font-family: var(--font-serif);
   font-size: var(--text-3xl);
   font-weight: 600;
@@ -1415,165 +1368,20 @@ html.dark .prose .astro-code span {
 }
 
 .cicada--mark {
+  --cicada-wing: #e5e8d9;
+  color: #223e35;
+}
+
+.dark .cicada--mark {
+  --cicada-wing: #354c40;
+  color: #d7dfc9;
+}
+
+.cicada--fly {
   color: var(--brand);
 }
 
-/* 主视觉：色块 / 枝叶 / 蝉，全部走 token */
-.cicada-blob {
-  fill: var(--sage);
-}
-
-.cicada-branch {
-  fill: var(--brown);
-}
-
-.cicada-twig {
-  fill: none;
-  stroke: var(--brown);
-  stroke-width: 2.4;
-  stroke-linecap: round;
-}
-
-.cicada-leaf {
-  fill: var(--brand);
-  opacity: 0.26;
-}
-
-.cicada-leaf--line {
-  fill: none;
-  stroke: var(--brand);
-  stroke-width: 2.4;
-  opacity: 0.5;
-}
-
-.cicada-leaf-vein {
-  fill: none;
-  stroke: var(--brand);
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  opacity: 0.5;
-}
-
-.cicada-bud {
-  fill: var(--clay);
-}
-
-.cicada-body .cicada-wing {
-  fill: var(--brand);
-}
-
-.cicada-slit {
-  fill: var(--paper);
-}
-
-.cicada-veins {
-  fill: none;
-  stroke: var(--paper);
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  opacity: 0.42;
-}
-
-.cicada-head {
-  fill: var(--brand);
-}
-
-.cicada-neck {
-  fill: none;
-  stroke: var(--paper);
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  opacity: 0.45;
-}
-
-/* 飞行姿态 */
-.cicada-trail {
-  fill: none;
-  stroke: var(--brand);
-  stroke-width: 2.6;
-  stroke-linecap: round;
-  stroke-dasharray: 1 11;
-  opacity: 0.55;
-}
-
-.cicada-flybody {
-  fill: var(--brand);
-}
-
-.cicada-flywing path {
-  fill: var(--brand);
-}
-
-.cicada-flywing--hind path {
-  opacity: 0.5;
-}
-
-.cicada-flyvein {
-  fill: none;
-  stroke: var(--paper);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  opacity: 0.4;
-}
-
-/* ---------- 17. 动效（克制） ---------- */
-
-.cicada-wing {
-  transform-box: fill-box;
-}
-
-.cicada--hero .cicada-wing--l {
-  transform-origin: 85% 0;
-  animation: wing-breathe-l 9s ease-in-out infinite;
-}
-
-.cicada--hero .cicada-wing--r {
-  transform-origin: 15% 0;
-  animation: wing-breathe-r 9s ease-in-out infinite;
-}
-
-.cicada--mark .cicada-wing--l {
-  transform-origin: 79% 0;
-}
-
-.cicada--mark .cicada-wing--r {
-  transform-origin: 21% 0;
-}
-
-@keyframes wing-breathe-l {
-  50% {
-    transform: rotate(0.9deg);
-  }
-}
-
-@keyframes wing-breathe-r {
-  50% {
-    transform: rotate(-0.9deg);
-  }
-}
-
-@keyframes wing-flutter-l {
-  50% {
-    transform: rotate(5deg);
-  }
-}
-
-@keyframes wing-flutter-r {
-  50% {
-    transform: rotate(-5deg);
-  }
-}
-
-/* 顶栏 hover：翅尖轻颤两下 */
-@media (hover: hover) {
-  .brand:hover .cicada--mark .cicada-wing--l {
-    animation: wing-flutter-l 0.36s var(--ease) 2;
-  }
-
-  .brand:hover .cicada--mark .cicada-wing--r {
-    animation: wing-flutter-r 0.36s var(--ease) 2;
-  }
-}
+/* ---------- 17. 动效 ---------- */
 
 /* 页面极轻淡入 */
 @media (prefers-reduced-motion: no-preference) {
@@ -1612,41 +1420,44 @@ html.dark .prose .astro-code span {
 
 @media (max-width: 900px) {
   .hero {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-6);
+    grid-template-columns: 1fr 49%;
   }
 
-  .hero-figure {
-    max-width: 20rem;
-    justify-self: center;
-  }
-
-  .hero-caption {
-    text-align: center;
-  }
-
-  .lead-outline {
-    padding-top: var(--space-4);
-    padding-left: 0;
-    border-top: 1px solid var(--rule);
-    border-left: 0;
-  }
-}
-
-@media (max-width: 480px) {
-  .hero-figure {
-    max-width: 16rem;
-    justify-self: start;
-  }
-
-  .hero-caption {
-    text-align: left;
+  .entry {
+    grid-template-columns: 6rem minmax(0, 1fr) auto 3.5rem 1.625rem;
+    gap: var(--space-4);
   }
 }
 
 @media (max-width: 720px) {
+  .entry {
+    grid-template-columns: auto auto 1fr auto;
+    gap: 0.5rem 1rem;
+    padding-block: 1.25rem;
+    font-size: var(--text-xs);
+  }
+
+  .entry h3 {
+    grid-column: 1 / 4;
+    grid-row: 1;
+  }
+
+  .entry svg {
+    grid-column: 4;
+    grid-row: 1;
+    width: 1.25rem;
+  }
+
+  .entry time {
+    font-size: 0.9375rem;
+  }
+
+  .entry-duration {
+    text-align: left;
+  }
+
   .site-nav a {
-    padding: 0.5rem 0.5rem;
+    padding: 0.5rem;
     font-size: var(--text-sm);
   }
 
@@ -1678,7 +1489,13 @@ html.dark .prose .astro-code span {
     font-size: 1rem;
   }
 
+  .prose blockquote {
+    margin: 1.25em 0;
+    padding: 0.6em 0.875em;
+  }
+
   .prose h2 {
+    text-wrap: balance;
     font-size: 1.3125rem;
   }
 
@@ -1703,9 +1520,57 @@ html.dark .prose .astro-code span {
   .footer-inner {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  .footer-desc {
+    font-size: 0.875rem;
+  }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 640px) {
+  .hero {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .hero-art {
+    width: min(85vw, 100%, 22rem);
+    align-self: flex-end;
+  }
+
+  .hero-text {
+    padding: 0 0 1.25rem;
+    margin-top: -1.625rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2.625rem, 11.8vw, 3.5rem);
+  }
+
+  .journal-name {
+    font-size: 1rem;
+    gap: 0.625rem;
+  }
+
+  .journal-name::before {
+    width: 1.75rem;
+  }
+
+  .hero-lede {
+    font-size: clamp(0.875rem, 3.9vw, 1rem);
+    letter-spacing: 0.015em;
+  }
+
+  .journal-head h2 {
+    font-size: var(--text-lg);
+  }
+
+  .header-inner {
+    min-height: 3.875rem;
+  }
+}
+
+@media (max-width: 460px) {
   .header-inner {
     gap: var(--space-2);
   }
@@ -1716,8 +1581,8 @@ html.dark .prose .astro-code span {
   }
 
   .brand .cicada--mark {
-    width: 0.9375rem;
-    height: 1.3125rem;
+    width: 1.5rem;
+    height: 1.5rem;
   }
 
   .site-nav {
@@ -1725,7 +1590,7 @@ html.dark .prose .astro-code span {
   }
 
   .site-nav a {
-    padding: 0.5rem 0.4rem;
+    padding: 0.5rem 0.32rem;
   }
 
   .theme-toggle {
@@ -1733,8 +1598,27 @@ html.dark .prose .astro-code span {
     height: 2rem;
     margin-left: var(--space-1);
   }
+}
 
-  .hero-meta {
-    gap: var(--space-3) var(--space-5);
+@media (max-width: 360px) {
+  .header-inner {
+    padding-inline: 0.875rem;
+  }
+
+  .brand {
+    gap: 0.25rem;
+    font-size: 1rem;
+  }
+
+  .site-nav a {
+    padding-inline: 0.17rem;
+  }
+
+  .footer-desc {
+    min-height: 3.4em;
+  }
+
+  .entry h3 {
+    font-size: 1.0625rem;
   }
 }

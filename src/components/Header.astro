@@ -1,11 +1,11 @@
 ---
-import Cicada from './Cicada.astro';
+import CicadaMark from './CicadaMark.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import { withBase } from '../utils/url';
-import { SITE } from '../consts';
+import Wordmark from './Wordmark.astro';
 
 const nav = [
-  { href: '/', label: '文章' },
+  { href: '/', label: '首页' },
   { href: '/archive/', label: '归档' },
   { href: '/tags/', label: '标签' },
   { href: '/about/', label: '关于' },
@@ -19,8 +19,8 @@ const isActive = (href: string) =>
 <header class="site-header">
   <div class="shell header-inner">
     <a class="brand" href={withBase('/')}>
-      <Cicada variant="mark" />
-      <span>{SITE.name}</span>
+      <CicadaMark />
+      <Wordmark />
     </a>
     <nav class="site-nav" aria-label="主导航">
       {

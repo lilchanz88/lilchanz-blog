@@ -1,7 +1,7 @@
 export const SITE = {
-  name: 'chan蝉',
+  name: 'lilchanz蝉',
   tagline: '蝉鸣手记',
-  description: '一只蝉的数据手记——SQL、建模与调优，低声但持续。',
+  description: '记下日常的片段，和一些慢慢想明白的事。',
   author: 'lilchanz',
   github: 'https://github.com/lilchanz88',
   email: 'lilchanz88@gmail.com',

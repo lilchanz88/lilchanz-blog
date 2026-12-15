@@ -1,0 +1,78 @@
+---
+import Fold from '../assets/cicadas/fold.svg';
+import Moon from '../assets/cicadas/moon.svg';
+import Breeze from '../assets/cicadas/breeze.svg';
+import Still from '../assets/cicadas/still.svg';
+
+const marks = [
+  { id: 'fold', Art: Fold, name: '敛翼', verse: '一片叶，刚好遮住午后。' },
+  { id: 'moon', Art: Moon, name: '山月', verse: '月亮升起，山就低了一寸。' },
+  { id: 'breeze', Art: Breeze, name: '听风', verse: '风住了，叶子还在摇。' },
+  { id: 'still', Art: Still, name: '入静', verse: '蝉声一停，听见了溪水。' },
+];
+---
+
+<svg class="cicada cicada--mark" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+  <defs>
+    {marks.map(({ id, Art, name, verse }) => (
+      <g id={`chan-${id}`} data-name={name} data-verse={verse}>
+        <Art width="200" height="200" />
+      </g>
+    ))}
+  </defs>
+  <use id="chan-header" href="#chan-fold" />
+</svg>
+
+<script is:inline>
+  (() => {
+    const key = 'chan:next-mark';
+    const marks = Array.from(document.querySelectorAll('.brand [data-verse]'));
+    const header = document.getElementById('chan-header');
+    let current = 0;
+
+    function syncFooter(announce = false) {
+      const mark = marks[current];
+      const footer = document.getElementById('chan-footer');
+      if (!footer) return;
+      footer.setAttribute('href', '#' + mark.id);
+      const note = document.getElementById('chan-note');
+      note.setAttribute('aria-live', announce ? 'polite' : 'off');
+      note.textContent = mark.dataset.name + ' · ' + mark.dataset.verse;
+    }
+
+    function show(index, announce = false) {
+      current = index;
+      header.setAttribute('href', '#' + marks[index].id);
+      syncFooter(announce);
+      try {
+        sessionStorage.setItem(key, marks[(index + 1) % marks.length].id);
+      } catch {
+        // 禁用存储时，仍可在本页手动切换。
+      }
+    }
+
+    function turnPage() {
+      let id;
+      try {
+        id = sessionStorage.getItem(key);
+      } catch {
+        // 无法读取时从敛翼开始。
+      }
+      const index = marks.findIndex(mark => mark.id === id);
+      show(index < 0 ? 0 : index);
+    }
+
+    // 在顶栏绘制前选好图案；从往返缓存恢复时也算翻一页。
+    turnPage();
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) turnPage();
+    });
+    document.addEventListener('DOMContentLoaded', () => {
+      syncFooter();
+      const button = document.getElementById('chan-next');
+      if (!button) return;
+      button.disabled = false;
+      button.addEventListener('click', () => show((current + 1) % marks.length, true));
+    });
+  })();
+</script>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="currentColor" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M61 29Q68 10 92 9Q100 4 108 9Q132 10 139 29Q100 18 61 29Z"/>
+  <ellipse cx="56" cy="23" rx="9" ry="11" transform="rotate(34 56 23)"/>
+  <g transform="translate(200 0) scale(-1 1)">
+    <ellipse cx="56" cy="23" rx="9" ry="11" transform="rotate(34 56 23)"/>
+  </g>
+  <path fill-rule="evenodd" d="M57 39Q100 22 143 39L149 56Q135 56 130 73L114 74Q106 74 95 64Q89 59 83 65L70 73Q65 56 51 56ZM102 51a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0-17 0Z"/>
+  <path d="M64 79Q75 79 86 71Q89 69 92 72Q103 83 114 81L136 79L135 98Q100 109 65 98ZM66 101Q100 118 134 101L130 122Q100 132 70 122ZM72 126Q100 142 128 126Q119 152 100 161Q81 152 72 126Z"/>
+  <path fill-rule="evenodd" d="M57 60C32 66 22 118 37 155C46 177 65 196 82 192Q96 189 96 166C69 150 60 119 58 82ZM51 77C32 114 48 160 83 181L82 170Q46 135 51 77Z"/>
+  <g transform="translate(200 0) scale(-1 1)">
+    <path fill-rule="evenodd" d="M57 60C32 66 22 118 37 155C46 177 65 196 82 192Q96 189 96 166C69 150 60 119 58 82ZM51 77C32 114 48 160 83 181L82 170Q46 135 51 77Z"/>
+  </g>
+</svg>

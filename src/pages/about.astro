@@ -6,12 +6,11 @@ import { SITE } from '../consts';
 const title = (frontmatter as { title?: string }).title ?? '关于我';
 ---
 
-<BaseLayout title={title} description={`关于 ${SITE.author}：数据开发方向，记录 SQL 实战、数仓建模、Doris 调优与面试准备。`}>
+<BaseLayout title={title} description={`关于 ${SITE.author} 和《${SITE.tagline}》。`}>
   <div class="shell shell--narrow page">
     <header class="page-header">
       <p class="eyebrow">ABOUT</p>
       <h1 class="page-title">{title}</h1>
-      <p class="page-desc">数据开发方向，日常和 SQL、数仓建模、调度任务打交道。</p>
     </header>
     <div class="prose">
       <AboutContent />
